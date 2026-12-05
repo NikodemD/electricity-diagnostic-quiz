@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Electricity — Diagnostic Pre-Lecture Quiz</title>
+  <style>
+    :root {
+      --ink: #1a2421;
+      --muted: #5a6b64;
+      --paper: #f3efe6;
+      --paper-2: #e8e2d4;
+      --line: #c9c0ae;
+      --accent: #0d6e5a;
+      --accent-deep: #084c3f;
+      --accent-soft: #d5ebe4;
+      --warn: #8a5a1a;
+      --idk: #6b7280;
+      --ok: #0d6e5a;
+      --radius: 10px;
+      --shadow: 0 1px 0 rgba(26, 36, 33, 0.06);
+      --max: 760px;
+      --font: Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #dfece7 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #ece4d2 0%, transparent 50%),
+        linear-gradient(180deg, #f7f3ea 0%, var(--paper) 40%, #ebe5d8 100%);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(243, 239, 230, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+    .brand span { color: var(--accent); font-weight: 500; }
+    .progress-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar {
+      height: 6px;
+      background: var(--paper-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #1a9a7c);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 6rem;
+    }
+
+    .hero {
+      padding: 1.25rem 0 1.75rem;
+      animation: rise 0.55s ease both;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+    }
+    h1 {
+      font-family: var(--font);
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      max-width: 18ch;
+    }
+    .lede {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 54ch;
+      margin: 0 0 1.25rem;
+    }
+    .note {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.85rem 1rem;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 0.92rem;
+      color: var(--accent-deep);
+    }
+    .note strong { font-weight: 700; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1.5rem 0 0.5rem;
+    }
+    @media (max-width: 560px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+    label.field {
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    label.field input, label.field select, textarea, .order-input {
+      font: inherit;
+      color: var(--ink);
+      background: #fffcf6;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    label.field input:focus, label.field select:focus, textarea:focus, .order-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 110, 90, 0.15);
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    section.part {
+      margin-top: 2.25rem;
+      animation: rise 0.5s ease both;
+    }
+    .part-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .part-head h2 {
+      font-family: var(--font);
+      font-size: 1.35rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    .part-head p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .part-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .q {
+      padding: 1.15rem 0;
+      border-bottom: 1px dashed #d6ceb9;
+    }
+    .q:last-child { border-bottom: none; }
+    .q-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 0.85rem;
+    }
+    .q-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: -0.45rem 0 0.85rem;
+    }
+
+    .opts {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .opt {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.7rem;
+      align-items: start;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffcf6;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+      box-shadow: var(--shadow);
+    }
+    .opt:hover { border-color: #a9bdb5; }
+    .opt:active { transform: scale(0.995); }
+    .opt.selected {
+      border-color: var(--accent);
+      background: #eef7f3;
+    }
+    .opt.idk {
+      border-style: dashed;
+      background: transparent;
+      color: var(--muted);
+    }
+    .opt.idk.selected {
+      border-color: var(--idk);
+      background: #f0f1f3;
+      color: var(--ink);
+    }
+    .opt input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+      opacity: 0;
+    }
+    .badge {
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 999px;
+      border: 1.5px solid currentColor;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .opt.selected .badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .opt.idk.selected .badge {
+      background: var(--idk);
+      border-color: var(--idk);
+    }
+    .opt-body { font-size: 0.97rem; padding-top: 0.12rem; }
+
+    .checks { display: grid; gap: 0.45rem; }
+    .check {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.55rem 0.2rem;
+      cursor: pointer;
+    }
+    .check input {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-top: 0.15rem;
+      accent-color: var(--accent);
+    }
+
+    .scale {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .scale-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.55rem 0.7rem;
+      background: #fffcf6;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .scale-row span { font-size: 0.92rem; }
+    .scale-btns {
+      display: flex;
+      gap: 0.25rem;
+    }
+    .scale-btns button {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .scale-btns button.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .yesno {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.35rem;
+    }
+    .yesno button {
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fffcf6;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .yesno button.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .order-box {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .order-legend {
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0.75rem 0.9rem;
+      background: var(--paper-2);
+      border-radius: 8px;
+    }
+    .order-slots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .order-slots select {
+      font: inherit;
+      font-weight: 700;
+      width: 3.2rem;
+      text-align: center;
+      padding: 0.55rem 0.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fffcf6;
+      appearance: none;
+    }
+    .arrow { color: var(--muted); font-weight: 600; }
+
+    .actions-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(26, 36, 33, 0.92);
+      color: #f3efe6;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .actions-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .actions-left {
+      font-size: 0.85rem;
+      color: #c5d0cb;
+    }
+    .actions-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1rem;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #2fd1a8;
+      color: #062820;
+    }
+    .btn-primary:hover { background: #44e0b8; }
+    .btn-ghost {
+      background: transparent;
+      color: #e8efe5;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+    .screen {
+      display: none;
+    }
+    .screen.active { display: block; }
+
+    .done {
+      text-align: left;
+      padding: 2rem 0 4rem;
+      animation: rise 0.5s ease both;
+    }
+    .done h1 { max-width: none; }
+    .score-hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding: 1.25rem 1.35rem;
+      margin: 1.25rem 0 1rem;
+      background: #eef7f3;
+      border: 1px solid #b7d9cd;
+      border-radius: var(--radius);
+    }
+    .score-ring {
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(#fffcf6 58%, transparent 59%),
+        conic-gradient(var(--accent) var(--p, 0%), #d5ddd8 0);
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--accent-deep);
+    }
+    .score-hero h2 {
+      font-family: var(--font);
+      font-size: 1.45rem;
+      margin: 0 0 0.35rem;
+    }
+    .score-hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .score-hero { grid-template-columns: 1fr; justify-items: start; }
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .stat {
+      padding: 1rem;
+      background: #fffcf6;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .stat.good b { color: var(--accent-deep); }
+    .stat.warn b { color: var(--warn); }
+    .stat b {
+      display: block;
+      font-family: var(--font);
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+    .miss-list {
+      margin: 0 0 1.25rem;
+      padding: 0.9rem 1rem;
+      background: #fffcf6;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+    }
+    .miss-list h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      font-family: var(--font);
+    }
+    .miss-list ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+    .miss-list li { margin: 0.2rem 0; }
+    .export-box {
+      background: #1a2421;
+      color: #d7e0db;
+      border-radius: var(--radius);
+      padding: 1rem;
+      font-family: var(--font);
+      font-size: 0.75rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 280px;
+      overflow: auto;
+      margin: 1rem 0;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">Building Installations <span>· Electricity diagnostic</span></div>
+        <div class="progress-meta" id="progressText">0% answered</div>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+    </div>
+  </div>
+
+  <main>
+    <div id="quizScreen" class="screen active">
+      <header class="hero">
+        <p class="eyebrow">Gdańsk University of Technology · Faculty of Architecture</p>
+        <h1>Electricity — diagnostic quiz</h1>
+        <p class="lede">
+          The quiz is not graded. The purpose is to map what you already know before the lectures &amp; exercises.
+          Select “I don’t know” rather than guessing - blanks and uncertainty are also useful data.
+        </p>
+        <div class="note">
+          <div>
+            <strong>About 25–30 minutes.</strong>
+            Answers autosave in this browser. Multiple-choice items always include
+            <em>I don’t know</em>.
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <label class="field">Name &amp; surname
+            <input id="metaName" type="text" autocomplete="name" placeholder="Name &amp; surname" />
+          </label>
+          <label class="field">Previous programme (i.e. Architecture at Politechnika Gdańska)
+            <input id="metaProgramme" type="text" placeholder="e.g. Architecture at Politechnika Gdańska" />
+          </label>
+          <label class="field">Date
+            <input id="metaDate" type="date" />
+          </label>
+        </div>
+      </header>
+
+      <div id="parts"></div>
+    </div>
+
+    <div id="doneScreen" class="screen">
+      <div class="done">
+        <p class="eyebrow">Submitted locally</p>
+        <h1>Thank you — here is your score</h1>
+        <p class="lede">
+          This score is for your own feedback and course calibration. It does not affect your module grade.
+          Part A (background) is not scored.
+        </p>
+        <div class="score-hero" id="scoreHero"></div>
+        <p id="sheetStatus" class="lede" style="margin-top:0"></p>
+        <div class="summary-grid" id="summaryStats"></div>
+        <div class="miss-list" id="missList" hidden></div>
+        <div class="actions-btns" style="margin-bottom:1rem">
+          <button class="btn btn-primary" type="button" id="downloadBtn">Download answers (.json)</button>
+          <button class="btn btn-ghost" type="button" id="downloadTxtBtn" style="border-color:#1a2421;color:#1a2421;background:#fffcf6">Download readable (.txt)</button>
+        </div>
+        <div class="export-box" id="exportPreview"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="actions-dock" id="dock">
+    <div class="actions-inner">
+      <div class="actions-left" id="dockMeta">Autosaved · not graded</div>
+      <div class="actions-btns">
+        <button class="btn btn-ghost" type="button" id="clearBtn">Clear all</button>
+        <button class="btn btn-primary" type="button" id="submitBtn">Finish &amp; export</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Paste your Google Apps Script Web App URL after deploying (see quiz/GOOGLE_SHEET_SETUP.md).
+    // Example: "https://script.google.com/macros/s/XXXXXXXX/exec"
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyo8Tw5bjGNCKTXqcRY2xMU4nmQJimFZjAoCSE6TWPXXIQM5tSxKYJI42cF_rQnoizJdg/exec";
+
+    const IDK = { key: "idk", label: "I don’t know" };
+
+    const DATA = {
+      parts: [
+        {
+          id: "A",
+          title: "Background & self-assessment",
+          blurb: "Tick what applies. Be honest — “none” is useful.",
+          items: [
+            {
+              id: "A1",
+              type: "multi",
+              prompt: "Formal background related to electricity / installations",
+              options: [
+                "Secondary-school physics only (no further study)",
+                "University physics / engineering basics course",
+                "Vocational or technical school (electrical / building)",
+                "Prior architectural course covering building services",
+                "Professional experience on construction sites / with electrical drawings",
+                "None of the above",
+              ],
+            },
+            {
+              id: "A2",
+              type: "scale",
+              prompt: "How confident are you with the following? (1 = never heard of it, 5 = could explain to a colleague)",
+              rows: [
+                "Voltage, current, power (V, A, W/kW)",
+                "AC vs DC; why grids use AC",
+                "Path from power plant to socket",
+                "Reading an electrical floor plan / symbols",
+                "Cable location zones and special zones (e.g. wet rooms)",
+                "Photovoltaics sizing (kWp, yield, batteries)",
+              ],
+            },
+            {
+              id: "A3",
+              type: "yesno",
+              prompt: "Have you ever…",
+              rows: [
+                "Read or marked up an electrical installation drawing",
+                "Designed socket / switch locations on a floor plan",
+                "Visited a transformer station, switchroom, or technical plant room",
+                "Searched for a power plant and analyzed the local network maps",
+                "Sized or discussed a photovoltaics / heat-pump installation with a specialist",
+              ],
+            },
+          ],
+        },
+        {
+          id: "B",
+          title: "Basic quantities & principles",
+          blurb: "One best answer — or I don’t know.",
+          items: [
+            mcq("1", "In SI units, electrical power P is most directly:", [
+              "Voltage × current  (P = U · I)",
+              "Voltage ÷ current",
+              "Current × resistance only",
+              "Frequency × voltage",
+            ]),
+            mcq("2", "A typical European household outlet is rated about:", [
+              "12 V DC",
+              "110 V AC, 60 Hz",
+              "230 V AC, 50 Hz",
+              "400 kV AC",
+            ]),
+            mcq("3", "“230 V” on a nameplate for AC means approximately:", [
+              "The peak of the sine wave is 230 V",
+              "The RMS value; the peak is about 230 × √2 ≈ 325 V",
+              "The average of positive and negative halves is 230 V",
+              "It is equivalent to 230 V only for motors, not heaters",
+            ]),
+            mcq("4", "Why is electricity transmitted at very high voltage (e.g. 220–400 kV) over long distances?", [
+              "High voltage is safer for people near the line",
+              "Higher voltage lowers current for the same power, so I²R losses fall",
+              "Transformers only work above 100 kV",
+              "Cables must be thicker at high voltage, which reduces resistance",
+            ]),
+            mcq("5", "A transformer changes voltage levels. Which statement is correct?", [
+              "It works equally well for DC and AC",
+              "A step-up transformer has more turns on the secondary than on the primary",
+              "A step-down transformer increases current and voltage together",
+              "Transformers store energy like batteries overnight",
+            ]),
+            mcq("6", "In a synchronous generator driven by a turbine, mechanical rotation is converted to electricity mainly by:", [
+              "Chemical reaction in the windings",
+              "Electromagnetic induction (a changing magnetic field induces a voltage in the windings)",
+              "Electrostatic discharge across the air gap",
+              "Heating of the stator iron until electrons “boil off”",
+            ]),
+          ],
+        },
+        {
+          id: "C",
+          title: "From source to socket (grid literacy)",
+          blurb: "",
+          items: [
+            {
+              id: "7",
+              type: "order",
+              prompt: "Put these stages in the usual order from generation to a flat in Poland.",
+              legend: [
+                "A = MV/LV transformer (e.g. pole- or pad-mounted)",
+                "B = Power plant generator (~10–27 kV)",
+                "C = EHV transmission (220/400 kV)",
+                "D = LV circuits in the building (400/230 V)",
+                "E = HV/MV substation (e.g. 110/15 kV)",
+                "F = Step-up transformer MV/EHV at the plant",
+                "G = EHV/HV transformer substation (e.g. 400/220 → 110 kV)",
+              ],
+              slots: 7,
+            },
+            mcq("8", "In Polish grid vocabulary, which pairing is correct?", [
+              "EHV (NN): 110 kV & HV (WN): 15 kV & LV (nn): 400/230 V",
+              "EHV (NN): 220/400(/750) kV & HV (WN): 110 kV & MV (SN): ~10–30 kV & LV: 400/230 V",
+              "All overhead lines above houses are 400 kV",
+              "MV and LV are the same once the cable enters the plot",
+            ]),
+            mcq("9", "Inside the technological strip under EHV overhead lines, which is generally not allowed?", [
+              "Agricultural use of the land between towers",
+              "Housing and buildings for permanent stay of people",
+              "Crossing of public roads with required clearances",
+              "Maintenance access tracks for the line operator",
+            ]),
+          ],
+        },
+        {
+          id: "D",
+          title: "Generation & renewables",
+          blurb: "",
+          items: [
+            mcq("10", "In a coal or nuclear steam plant, the device that turns steam’s thermal energy into shaft rotation is the:", [
+              "Condenser",
+              "Steam turbine",
+              "Cooling tower alone",
+              "Step-up transformer",
+            ]),
+            mcq("11", "A pumped-storage hydro plant (e.g. Żarnowiec) is best described as:", [
+              "A primary energy source like a coal mine",
+              "A large “battery”: it pumps water uphill when there is a surplus of power in the grid, and generates when demand is high",
+              "A system that creates energy with >100% round-trip efficiency",
+              "Only useful for irrigation, not for the power system",
+            ]),
+            mcq("12", "Modern utility wind turbines typically:", [
+              "Feed raw fluctuating AC straight to 400 kV lines with no conversion",
+              "Use power electronics so output can be delivered as grid-compatible AC (≈50 Hz)",
+              "Store all energy as compressed air inside the tower",
+              "Produce only DC that homes can use without an inverter",
+            ]),
+            mcq("13", "For a typical single-family house with 4 people (temperate Europe, no electric heating), annual electricity use is often roughly:", [
+              "About 1,500 kWh/year, with or without a heat pump",
+              "About 2,500–4,000 kWh/year without a heat pump; typically about 6,500–9,500 kWh/year with a heat pump",
+              "About 50,000 kWh/year in either case",
+              "Heat pumps do not use electricity",
+            ]),
+            mcq("14", "“kWp” of a photovoltaics array means:", [
+              "Kilowatt-hours produced in a typical year",
+              "Peak DC power under standard test conditions",
+              "Battery capacity in kilowatt-hours",
+              "Inverter AC voltage rating",
+            ]),
+            mcq("15", "Why can a large photovoltaics system that matches annual kWh still leave the building grid-dependent in winter?", [
+              "Because annual kWh balance ignores the seasonal mismatch: winter demand is high when PV yield is low",
+              "Because photovoltaics panels stop working below 0 °C",
+              "Because the grid refuses all winter imports by law",
+              "Because inverters only operate in summer",
+            ]),
+          ],
+        },
+        {
+          id: "E",
+          title: "Installations in buildings (architect’s view)",
+          blurb: "",
+          items: [
+            mcq("16", "Who is normally responsible for calculating cable cross-sections, breaker ratings, and the detailed switchboard scheme?", [
+              "The architect alone, as part of the building permit drawings",
+              "The electrical engineer / authorised designer; the architect sets functions, point locations, shafts, and clearances",
+              "The fire brigade",
+              "The furniture supplier",
+            ]),
+            mcq("17", "According to common Polish practice (N SEP-E-002 installation zones), general sockets in a living room are preferably placed in the:", [
+              "Diagonal zone across the wall centre",
+              "Lower horizontal zone (~15–45 cm above finished floor)",
+              "Only in the ceiling void",
+              "Outside any defined zone, randomly",
+            ]),
+            mcq("18", "In bathroom protection zones (bath/shower), Zone 0 is:", [
+              "The whole bathroom floor",
+              "The interior of the tub / shower basin (highest risk)",
+              "Only the ceiling above the shower",
+              "Any wall more than 3 m from water",
+            ]),
+            mcq("19", "A 230 V general-purpose socket in Zone 1 of a bathroom is:", [
+              "Allowed if the socket has a high enough IP rating (e.g. IPX4 / IP44)",
+              "Not allowed — Zone 1 does not permit ordinary 230 V sockets; a higher IP rating alone does not change that",
+              "Allowed anywhere in the bathroom whenever an RCD is fitted",
+              "Required by law on the rim of the bathtub",
+            ]),
+            mcq("20", "kVA vs kW in supply sizing: which is closest to the truth?", [
+              "They are identical by definition",
+              "kVA is apparent power (drives current and thus cable/breaker sizing); kW is active power used by loads",
+              "kW is only used for DC; buildings use only kVA",
+              "Architects must always size cables in kVA without an engineer",
+            ]),
+            mcq("21", "A fireman’s switch (PWP) is meant to:", [
+              "Dim the lights for atmosphere",
+              "Cut ordinary supply for firefighting while leaving designated fire-safety circuits alive",
+              "Replace the need for emergency lighting",
+              "Only protect the photovoltaics inverter",
+            ]),
+            mcq("22", "Roughly, what does a 3-phase limiter at 3×20 A allow at 400 V (cos φ ≈ 0.93)?", [
+              "About 1.2 kW",
+              "About 12.9 kW",
+              "About 120 kW",
+              "About 400 kW",
+            ]),
+          ],
+        },
+        {
+          id: "F",
+          title: "Planning & site implications",
+          blurb: "One best answer — or I don’t know.",
+          items: [
+            mcq("23", "In a typical flat, which planning approach is most appropriate?", [
+              "Place sockets and switches only where the cable run is shortest, ignoring room use",
+              "Plan points from room function (beds, desk, kitchen appliances); put the dwelling switchboard in an accessible place, not above stairs",
+              "Put every appliance on one shared circuit to save switchboard modules",
+              "Hide the switchboard inside a bathroom wet zone to save space",
+            ]),
+            mcq("24", "Which set best lists spatial items an architect often must reserve for electricity in a multi-apartment building?", [
+              "Thicker façade insulation on every elevation so surface-mounted cables can be concealed later",
+              "A supply shaft (WLZ), storey meter / distribution boards with access clearance, and usually a main board / technical room (often with a fireman’s switch at the entrance)",
+              "A second escape stair used only as a cable riser, with no fire separation from the flats",
+              "Wider balconies on the north side reserved exclusively for outdoor Christmas lighting circuits",
+            ]),
+            mcq("25", "Before placing a school or housing next to a mapped 110 kV corridor (e.g. eN / eS annotations), what should you check first?", [
+              "Whether neighbouring façades use the same cladding, so the school matches the street wall",
+              "The technological strip and clearance rules for permanent occupancy, and confirm the line geometry / voltage on official geodata",
+              "Only whether street trees along the corridor are deciduous or evergreen",
+              "Only the current market price of plots on the opposite side of the street",
+            ]),
+            mcq("26", "Order of magnitude: annual electricity use of a gas-heated 3-person apartment in a Polish city is often around:", [
+              "About 200–400 kWh/year",
+              "About 2,000–4,000 kWh/year; a heat pump and/or EV charging can roughly double or triple that",
+              "About 80,000–100,000 kWh/year",
+              "Zero, if the building has district heating",
+            ]),
+          ],
+        },
+        {
+          id: "G",
+          title: "Optional stretch",
+          blurb: "Only if time remains. One best answer — or I don’t know.",
+          items: [
+            mcq("27", "A building has 20 dwellings with district hot water. The supply-riser demand is:", [
+              "Exactly 20 × 12.5 kVA, because every flat peaks at once",
+              "Much less than 20 × 12.5 kVA, because of simultaneity (not all flats peak together)",
+              "Zero, because district hot water removes all electrical demand",
+              "Always equal to the sum of nameplate appliance powers with no diversity",
+            ]),
+            mcq("28", "Under net-billing (vs older net-metering), what changes for a prosumer who exports midday photovoltaics and imports at night?", [
+              "Export and import are still swapped 1:1 in kWh with no price difference",
+              "Exported energy is settled at a different (usually lower) value than night-time import, so timing matters more",
+              "Night import becomes free for all prosumers",
+              "Photovoltaics may only export at night",
+            ]),
+          ],
+        },
+      ],
+    };
+
+    function mcq(id, prompt, options) {
+      return {
+        id,
+        type: "mcq",
+        prompt,
+        options: options.map((label, i) => ({
+          key: String.fromCharCode(65 + i),
+          label,
+        })).concat([IDK]),
+      };
+    }
+
+    // Auto-scored keys (Part A self-assessment excluded)
+    const KEY = {
+      "1": "A",
+      "2": "C",
+      "3": "B",
+      "4": "B",
+      "5": "B",
+      "6": "B",
+      "7": ["B", "F", "C", "G", "E", "A", "D"],
+      "8": "B",
+      "9": "B",
+      "10": "B",
+      "11": "B",
+      "12": "B",
+      "13": "B",
+      "14": "B",
+      "15": "A",
+      "16": "B",
+      "17": "B",
+      "18": "B",
+      "19": "B",
+      "20": "B",
+      "21": "B",
+      "22": "B",
+      "23": "B",
+      "24": "B",
+      "25": "B",
+      "26": "B",
+      "27": "B",
+      "28": "B",
+    };
+
+    function scoreAnswers() {
+      const gradedIds = Object.keys(KEY);
+      let correct = 0;
+      let incorrect = 0;
+      let idk = 0;
+      let blank = 0;
+      const missed = [];
+
+      for (const id of gradedIds) {
+        const expected = KEY[id];
+        const a = state.answers[id];
+        if (a == null || a === "" || (Array.isArray(a) && !a.some(Boolean))) {
+          blank += 1;
+          missed.push({ id, reason: "blank" });
+          continue;
+        }
+        if (a === "idk") {
+          idk += 1;
+          missed.push({ id, reason: "idk" });
+          continue;
+        }
+        const ok = Array.isArray(expected)
+          ? Array.isArray(a) && expected.length === a.length && expected.every((v, i) => v === a[i])
+          : a === expected;
+        if (ok) correct += 1;
+        else {
+          incorrect += 1;
+          missed.push({ id, reason: "incorrect", expected, given: a });
+        }
+      }
+
+      const total = gradedIds.length;
+      const attempted = correct + incorrect;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : null;
+      let band = "A starting map — the lectures will fill the gaps.";
+      if (pct >= 85) band = "Strong prior knowledge — we can move faster on basics.";
+      else if (pct >= 65) band = "Solid base — a few topics need a closer look in class.";
+      else if (pct >= 40) band = "Mixed familiarity — good candidacy for targeted revision.";
+      else band = "Early stage — we will build the foundations carefully.";
+
+      return { correct, incorrect, idk, blank, total, attempted, pct, accuracy, band, missed };
+    }
+
+    function findItem(id) {
+      for (const part of DATA.parts) {
+        const item = part.items.find((it) => it.id === id);
+        if (item) return item;
+      }
+      return null;
+    }
+
+    const STORAGE_KEY = "bia-electricity-diagnostic-v3";
+    const state = loadState();
+
+    function defaultState() {
+      return {
+        meta: { name: "", programme: "", date: "" },
+        answers: {},
+        submitted: false,
+        sheetSent: false,
+      };
+    }
+
+    function flattenAnswers(answers) {
+      const out = {};
+      for (const part of DATA.parts) {
+        for (const item of part.items) {
+          const a = answers[item.id];
+          if (a == null || a === "") out["Q" + item.id] = "";
+          else if (a === "idk") out["Q" + item.id] = "idk";
+          else if (Array.isArray(a)) out["Q" + item.id] = a.join(">");
+          else if (typeof a === "object") out["Q" + item.id] = JSON.stringify(a);
+          else out["Q" + item.id] = String(a);
+        }
+      }
+      return out;
+    }
+
+    async function sendToGoogleSheet(payload) {
+      const statusEl = document.getElementById("sheetStatus");
+      if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.trim()) {
+        if (statusEl) {
+          statusEl.textContent =
+            "Responses are not uploaded yet (sheet URL not configured). Please download your answers if asked.";
+        }
+        return { ok: false, skipped: true };
+      }
+      if (state.sheetSent) {
+        if (statusEl) statusEl.textContent = "Your responses were already sent to the lecturer.";
+        return { ok: true, already: true };
+      }
+      if (statusEl) statusEl.textContent = "Sending your responses to the lecturer…";
+
+      const row = {
+        timestamp: payload.exportedAt,
+        name: payload.meta.name || "",
+        previousProgramme: payload.meta.programme || "",
+        date: payload.meta.date || "",
+        scorePercent: payload.score ? payload.score.percent : "",
+        correct: payload.score ? payload.score.correct : "",
+        incorrect: payload.score ? payload.score.incorrect : "",
+        idk: payload.score ? payload.score.idk : "",
+        blank: payload.score ? payload.score.blank : "",
+        accuracyWhenAnswered: payload.score ? payload.score.accuracyWhenAnswered : "",
+        band: payload.score ? payload.score.band : "",
+        progressFilled: payload.progress.filled,
+        progressTotal: payload.progress.total,
+        answers: flattenAnswers(payload.answers),
+        fullJson: JSON.stringify(payload),
+      };
+
+      try {
+        // text/plain avoids a CORS preflight; Apps Script still receives the JSON body
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(row),
+        });
+        // no-cors cannot read the response; treat dispatch as success
+        state.sheetSent = true;
+        saveState();
+        if (statusEl) statusEl.textContent = "Responses sent. You can still download a copy below.";
+        return { ok: true };
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent =
+            "Could not send automatically. Please download your answers (.txt or .json) and send them to the lecturer.";
+        }
+        return { ok: false, error: String(err) };
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const el = document.getElementById("dockMeta");
+      if (el) {
+        const t = new Date();
+        el.textContent = `Autosaved ${t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} · not graded`;
+      }
+      updateProgress();
+    }
+
+    function answerCount() {
+      let total = 0;
+      let filled = 0;
+      for (const part of DATA.parts) {
+        for (const item of part.items) {
+          total += 1;
+          if (isFilled(item)) filled += 1;
+        }
+      }
+      return { total, filled };
+    }
+
+    function isFilled(item) {
+      const a = state.answers[item.id];
+      if (a == null || a === "") return false;
+      if (item.type === "multi") return Array.isArray(a) && a.length > 0;
+      if (item.type === "scale" || item.type === "yesno") {
+        return a && Object.values(a).some((v) => v !== "" && v != null);
+      }
+      if (item.type === "order") {
+        if (a === "idk") return true;
+        return Array.isArray(a) && a.some(Boolean);
+      }
+      if (item.type === "mcq") return Boolean(a);
+      if (item.type === "text") return String(a).trim().length > 0;
+      return false;
+    }
+
+    function updateProgress() {
+      const { total, filled } = answerCount();
+      const pct = total ? Math.round((filled / total) * 100) : 0;
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `${filled}/${total} answered · ${pct}%`;
+    }
+
+    function el(tag, attrs = {}, children = []) {
+      const node = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "className") node.className = v;
+        else if (k === "text") node.textContent = v;
+        else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (v !== false && v != null) node.setAttribute(k, v === true ? "" : v);
+      }
+      for (const child of [].concat(children)) {
+        if (child == null || child === false) continue;
+        node.append(child.nodeType ? child : document.createTextNode(child));
+      }
+      return node;
+    }
+
+    function renderParts() {
+      const root = document.getElementById("parts");
+      root.innerHTML = "";
+      DATA.parts.forEach((part, pi) => {
+        const section = el("section", { className: "part", id: `part-${part.id}` });
+        section.style.animationDelay = `${pi * 0.03}s`;
+        const head = el("div", { className: "part-head" }, [
+          el("div", {}, [
+            el("h2", { text: `Part ${part.id} — ${part.title}` }),
+            part.blurb ? el("p", { text: part.blurb }) : null,
+          ]),
+          el("div", { className: "part-tag", text: `${part.items.length} items` }),
+        ]);
+        section.append(head);
+        part.items.forEach((item) => section.append(renderItem(item)));
+        root.append(section);
+      });
+    }
+
+    function renderItem(item) {
+      const wrap = el("article", { className: "q", id: `q-${item.id}` });
+      wrap.append(el("div", { className: "q-num", text: `Question ${item.id}` }));
+      wrap.append(el("p", { className: "q-text", text: item.prompt }));
+      if (item.hint) wrap.append(el("p", { className: "q-hint", text: item.hint }));
+
+      if (item.type === "mcq") wrap.append(renderMcq(item));
+      else if (item.type === "multi") wrap.append(renderMulti(item));
+      else if (item.type === "scale") wrap.append(renderScale(item));
+      else if (item.type === "yesno") wrap.append(renderYesNo(item));
+      else if (item.type === "order") wrap.append(renderOrder(item));
+      else if (item.type === "text") wrap.append(renderText(item));
+      return wrap;
+    }
+
+    function renderMcq(item) {
+      const box = el("div", { className: "opts", role: "radiogroup", "aria-label": item.prompt });
+      item.options.forEach((opt) => {
+        const selected = state.answers[item.id] === opt.key;
+        const label = el("label", {
+          className: `opt${opt.key === "idk" ? " idk" : ""}${selected ? " selected" : ""}`,
+        }, [
+          el("input", {
+            type: "radio",
+            name: `q-${item.id}`,
+            value: opt.key,
+            checked: selected,
+            onChange: () => {
+              state.answers[item.id] = opt.key;
+              saveState();
+              renderParts();
+              restoreScroll(item.id);
+            },
+          }),
+          el("span", { className: "badge", text: opt.key === "idk" ? "?" : opt.key }),
+          el("span", { className: "opt-body", text: opt.label }),
+        ]);
+        box.append(label);
+      });
+      return box;
+    }
+
+    function renderMulti(item) {
+      const selected = new Set(state.answers[item.id] || []);
+      const box = el("div", { className: "checks" });
+      item.options.forEach((opt, idx) => {
+        const id = `${item.id}-${idx}`;
+        box.append(el("label", { className: "check" }, [
+          el("input", {
+            type: "checkbox",
+            id,
+            checked: selected.has(opt),
+            onChange: (e) => {
+              const set = new Set(state.answers[item.id] || []);
+              if (e.target.checked) set.add(opt);
+              else set.delete(opt);
+              // "None of the above" exclusivity
+              if (opt.startsWith("None of the above") && e.target.checked) {
+                state.answers[item.id] = [opt];
+              } else {
+                const cleaned = [...set].filter((x) => !x.startsWith("None of the above"));
+                state.answers[item.id] = cleaned;
+              }
+              saveState();
+              renderParts();
+              restoreScroll(item.id);
+            },
+          }),
+          el("span", { text: opt }),
+        ]));
+      });
+      return box;
+    }
+
+    function renderScale(item) {
+      const values = state.answers[item.id] || {};
+      const box = el("div", { className: "scale" });
+      item.rows.forEach((row, idx) => {
+        const rowEl = el("div", { className: "scale-row" }, [
+          el("span", { text: row }),
+          el("div", { className: "scale-btns" }, [1, 2, 3, 4, 5].map((n) =>
+            el("button", {
+              type: "button",
+              className: values[idx] === n ? "on" : "",
+              text: String(n),
+              "aria-label": `${row}: ${n}`,
+              onClick: () => {
+                state.answers[item.id] = { ...(state.answers[item.id] || {}), [idx]: n };
+                saveState();
+                renderParts();
+                restoreScroll(item.id);
+              },
+            })
+          )),
+        ]);
+        box.append(rowEl);
+      });
+      return box;
+    }
+
+    function renderYesNo(item) {
+      const values = state.answers[item.id] || {};
+      const box = el("div", { className: "scale" });
+      item.rows.forEach((row, idx) => {
+        const rowEl = el("div", { className: "scale-row", style: "grid-template-columns:1fr" }, [
+          el("div", {}, [
+            el("span", { text: row }),
+            el("div", { className: "yesno" }, ["yes", "no", "idk"].map((v) =>
+              el("button", {
+                type: "button",
+                className: values[idx] === v ? "on" : "",
+                text: v === "idk" ? "I don’t know" : v === "yes" ? "Yes" : "No",
+                onClick: () => {
+                  state.answers[item.id] = { ...(state.answers[item.id] || {}), [idx]: v };
+                  saveState();
+                  renderParts();
+                  restoreScroll(item.id);
+                },
+              })
+            )),
+          ]),
+        ]);
+        box.append(rowEl);
+      });
+      return box;
+    }
+
+    function renderOrder(item) {
+      const current = state.answers[item.id];
+      const isIdk = current === "idk";
+      const slots = Array.isArray(current) ? current : Array(item.slots).fill("");
+      const letters = ["A", "B", "C", "D", "E", "F", "G"];
+
+      const box = el("div", { className: "order-box" });
+      box.append(el("div", { className: "order-legend" }, item.legend.map((l) => el("div", { text: l }))));
+
+      const slotsRow = el("div", { className: "order-slots" });
+      for (let i = 0; i < item.slots; i++) {
+        if (i) slotsRow.append(el("span", { className: "arrow", text: "→" }));
+        const sel = el("select", {
+          disabled: isIdk,
+          "aria-label": `Position ${i + 1}`,
+          onChange: (e) => {
+            const next = Array.isArray(state.answers[item.id])
+              ? [...state.answers[item.id]]
+              : Array(item.slots).fill("");
+            next[i] = e.target.value;
+            state.answers[item.id] = next;
+            saveState();
+          },
+        });
+        sel.append(el("option", { value: "", text: "—" }));
+        letters.forEach((L) => sel.append(el("option", { value: L, text: L, selected: slots[i] === L })));
+        slotsRow.append(sel);
+      }
+      box.append(slotsRow);
+
+      const idkLabel = el("label", {
+        className: `opt idk${isIdk ? " selected" : ""}`,
+        style: "margin-top:0.35rem",
+      }, [
+        el("input", {
+          type: "checkbox",
+          checked: isIdk,
+          onChange: (e) => {
+            state.answers[item.id] = e.target.checked ? "idk" : Array(item.slots).fill("");
+            saveState();
+            renderParts();
+            restoreScroll(item.id);
+          },
+        }),
+        el("span", { className: "badge", text: "?" }),
+        el("span", { className: "opt-body", text: "I don’t know the order" }),
+      ]);
+      box.append(idkLabel);
+      return box;
+    }
+
+    function renderText(item) {
+      const ta = el("textarea", {
+        placeholder: "Type your answer, or write “I don’t know”…",
+        style: item.tall ? "min-height:160px" : "",
+        onInput: (e) => {
+          state.answers[item.id] = e.target.value;
+          saveState();
+        },
+      });
+      ta.value = state.answers[item.id] || "";
+      return ta;
+    }
+
+    function restoreScroll(id) {
+      const node = document.getElementById(`q-${id}`);
+      if (node) {
+        const y = node.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: y, behavior: "instant" in window ? "instant" : "auto" });
+      }
+    }
+
+    function bindMeta() {
+      const map = [
+        ["metaName", "name"],
+        ["metaProgramme", "programme"],
+        ["metaDate", "date"],
+      ];
+      map.forEach(([domId, key]) => {
+        const node = document.getElementById(domId);
+        if (!node) return;
+        node.value = state.meta[key] || "";
+        node.addEventListener("input", () => {
+          state.meta[key] = node.value;
+          saveState();
+        });
+      });
+      if (!state.meta.date) {
+        const today = new Date().toISOString().slice(0, 10);
+        document.getElementById("metaDate").value = today;
+        state.meta.date = today;
+        saveState();
+      }
+    }
+
+    function buildExport() {
+      const score = scoreAnswers();
+      const payload = {
+        quiz: "Electricity — Diagnostic Pre-Lecture Quiz",
+        course: "Building Installations for Architects",
+        exportedAt: new Date().toISOString(),
+        meta: state.meta,
+        answers: state.answers,
+        progress: answerCount(),
+        score: {
+          correct: score.correct,
+          incorrect: score.incorrect,
+          idk: score.idk,
+          blank: score.blank,
+          totalGraded: score.total,
+          percent: score.pct,
+          accuracyWhenAnswered: score.accuracy,
+          band: score.band,
+        },
+      };
+      return payload;
+    }
+
+    function buildTxt(payload) {
+      const lines = [];
+      lines.push(payload.quiz);
+      lines.push(payload.course);
+      lines.push(`Exported: ${payload.exportedAt}`);
+      lines.push(`Name & surname: ${payload.meta.name || "—"}`);
+      lines.push(`Previous programme: ${payload.meta.programme || "—"}`);
+      lines.push(`Date: ${payload.meta.date || "—"}`);
+      lines.push(`Progress: ${payload.progress.filled}/${payload.progress.total}`);
+      if (payload.score) {
+        lines.push(
+          `Score (auto-graded): ${payload.score.correct}/${payload.score.totalGraded} (${payload.score.percent}%) · incorrect ${payload.score.incorrect} · I don’t know ${payload.score.idk} · blank ${payload.score.blank}`
+        );
+        lines.push(`Band: ${payload.score.band}`);
+      }
+      lines.push("");
+      for (const part of DATA.parts) {
+        lines.push(`=== Part ${part.id}: ${part.title} ===`);
+        for (const item of part.items) {
+          const a = payload.answers[item.id];
+          let pretty = "—";
+          if (a === "idk") pretty = "I don’t know";
+          else if (item.type === "mcq" && a) {
+            const opt = item.options.find((o) => o.key === a);
+            pretty = opt ? `${a}) ${opt.label}` : String(a);
+          } else if (item.type === "order" && Array.isArray(a)) pretty = a.filter(Boolean).join(" → ") || "—";
+          else if (item.type === "multi" && Array.isArray(a)) pretty = a.join("; ") || "—";
+          else if ((item.type === "scale" || item.type === "yesno") && a && typeof a === "object") {
+            pretty = item.rows.map((r, i) => `${r}: ${a[i] ?? "—"}`).join(" | ");
+          } else if (a != null && String(a).trim()) pretty = String(a).trim();
+          let mark = "";
+          if (KEY[item.id] != null) {
+            const expected = KEY[item.id];
+            if (a === "idk") mark = " [I don’t know]";
+            else if (a == null || a === "" || (Array.isArray(a) && !a.some(Boolean))) mark = " [blank]";
+            else {
+              const ok = Array.isArray(expected)
+                ? Array.isArray(a) && expected.every((v, i) => v === a[i])
+                : a === expected;
+              mark = ok ? " [correct]" : " [incorrect]";
+            }
+          }
+          lines.push(`Q${item.id}. ${item.prompt}`);
+          lines.push(`   → ${pretty}${mark}`);
+          lines.push("");
+        }
+      }
+      return lines.join("\n");
+    }
+
+    function download(filename, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function showDone() {
+      state.submitted = true;
+      saveState();
+      const score = scoreAnswers();
+      const payload = buildExport();
+      document.getElementById("quizScreen").classList.remove("active");
+      document.getElementById("doneScreen").classList.add("active");
+      document.getElementById("dock").style.display = "none";
+
+      const hero = document.getElementById("scoreHero");
+      hero.innerHTML = "";
+      hero.append(
+        el("div", {
+          className: "score-ring",
+          style: `--p:${score.pct}%`,
+          text: `${score.pct}%`,
+          "aria-label": `Score ${score.pct} percent`,
+        }),
+        el("div", {}, [
+          el("h2", { text: `${score.correct} / ${score.total} correct` }),
+          el("p", {
+            text: score.accuracy == null
+              ? `${score.band}`
+              : `${score.band} Accuracy when you chose A–D: ${score.accuracy}% (${score.correct}/${score.attempted}). “I don’t know” is not marked incorrect.`,
+          }),
+        ])
+      );
+
+      const stats = document.getElementById("summaryStats");
+      stats.innerHTML = "";
+      [
+        [String(score.correct), "Correct", "good"],
+        [String(score.incorrect), "Incorrect", "warn"],
+        [String(score.idk), "I don’t know", ""],
+        [String(score.blank), "Blank (graded)", ""],
+      ].forEach(([n, label, cls]) => {
+        stats.append(el("div", { className: `stat${cls ? " " + cls : ""}` }, [
+          el("b", { text: n }),
+          el("span", { text: label }),
+        ]));
+      });
+
+      const missBox = document.getElementById("missList");
+      const review = score.missed.filter((m) => m.reason === "incorrect" || m.reason === "idk");
+      if (review.length) {
+        missBox.hidden = false;
+        missBox.innerHTML = "";
+        missBox.append(el("h3", { text: "Worth revisiting" }));
+        const ul = el("ul");
+        review.forEach((m) => {
+          const item = findItem(m.id);
+          const short = item ? item.prompt.slice(0, 90) + (item.prompt.length > 90 ? "…" : "") : `Question ${m.id}`;
+          const tag = m.reason === "idk" ? "I don’t know" : "incorrect";
+          ul.append(el("li", { text: `Q${m.id} (${tag}): ${short}` }));
+        });
+        missBox.append(ul);
+      } else {
+        missBox.hidden = true;
+        missBox.innerHTML = "";
+      }
+
+      document.getElementById("exportPreview").textContent = JSON.stringify(payload, null, 2);
+      window.scrollTo({ top: 0 });
+
+      const stamp = (payload.meta.name || "student").replace(/[^\w\-]+/g, "_").slice(0, 40);
+      document.getElementById("downloadBtn").onclick = () =>
+        download(`electricity-quiz-${stamp}.json`, JSON.stringify(payload, null, 2), "application/json");
+      document.getElementById("downloadTxtBtn").onclick = () =>
+        download(`electricity-quiz-${stamp}.txt`, buildTxt(payload), "text/plain");
+
+      sendToGoogleSheet(payload);
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const { filled, total } = answerCount();
+      if (filled < Math.ceil(total * 0.3)) {
+        const ok = confirm(`Only ${filled} of ${total} items have answers. Finish anyway?`);
+        if (!ok) return;
+      }
+      showDone();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      if (state.submitted) {
+        alert("This quiz is already finished in this browser. Clearing is disabled.");
+        return;
+      }
+      if (!confirm("Clear all answers in this browser?")) return;
+      Object.assign(state, defaultState());
+      localStorage.removeItem(STORAGE_KEY);
+      bindMeta();
+      renderParts();
+      updateProgress();
+    });
+
+    bindMeta();
+    if (state.submitted) {
+      showDone();
+    } else {
+      renderParts();
+      updateProgress();
+    }
+  </script>
+</body>
+</html>
